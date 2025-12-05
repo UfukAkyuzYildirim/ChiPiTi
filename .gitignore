@@ -1,0 +1,7 @@
+node_modules
+.dist_tmp
+.DS_Store
+.vscode
+.idea
+dist
+.env

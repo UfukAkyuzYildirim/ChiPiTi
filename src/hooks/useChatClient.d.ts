@@ -1,0 +1,21 @@
+import { Attachment, Conversation, Message, ModelSettings } from "../types/chat";
+type ComposerState = "idle" | "sending" | "streaming";
+export declare const useChatClient: () => {
+    conversations: Conversation[];
+    activeConversationId: string | null;
+    activeMessages: Message[];
+    composerState: ComposerState;
+    settings: ModelSettings;
+    isSidebarCollapsed: boolean;
+    toggleSidebar: () => void;
+    loading: boolean;
+    error: string | null;
+    selectConversation: (conversationId: string) => void;
+    createConversation: () => Promise<void>;
+    renameConversation: (conversationId: string, title: string) => Promise<void>;
+    deleteConversation: (conversationId: string) => Promise<void>;
+    togglePin: (conversationId: string) => void;
+    sendMessage: (prompt: string, attachments?: Attachment[]) => Promise<void>;
+    updateSettings: (next: Partial<ModelSettings>) => Promise<void>;
+};
+export {};
